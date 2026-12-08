@@ -75,6 +75,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <meta name="google-site-verification" content="te0EwPD_-3cCmc5l_C8Au9933bRGx7Di0G8u3kTKOy4">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -163,9 +192,12 @@ ul.task-list li input[type="checkbox"] {
 <p>Unlike drawings, many of these works were gifts for various occasions.</p>
 <section id="section" class="level2">
 <h2 class="anchored" data-anchor-id="section">2025-2026</h2>
-<p><img src="images_crochet/Thesis.jpg" class="img-fluid" style="width:60.0%"></p>
-<p><strong>Green Tie -</strong> 7/2026</p>
-<p><em>A tie for my graduation.</em></p>
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+<p><img src="images_crochet/CFT5.jpg" style="width: 47%; min-width: 200px;"> <img src="images_crochet/CFT2.jpg" style="width: 47%; min-width: 200px;"> <img src="images_crochet/CFT1.jpg" style="width: 47%; min-width: 200px;"> <img src="images_crochet/CFT4.jpg" style="width: 47%; min-width: 200px;"></p>
+</div>
+<p><strong>Entanglement Entropy Replica Trick -</strong> 7/2026</p>
+<p><em>Crochet representation of the <span class="math inline">\(n-\)</span>sheeted surface involved in the computation of entanglement entropy using the replica trick in a massless relativistic quantum field theory in <span class="math inline">\(1+1\)</span> dimensions.</em></p>
+<p><em>On the background, “CFT and Statistical Mechanics” by John Cardy (2008) [arXiv:0807.3472]… “sewing” appears so many times throughout the article that I could not resist trying my hand at a literal crochet counterpart!</em></p>
 <hr>
 <p><img src="images_crochet/Opossum.jpg" class="img-fluid" style="width:60.0%"></p>
 <p><strong>Opossum Grocery-Bag Holder -</strong> 6/2026</p>
